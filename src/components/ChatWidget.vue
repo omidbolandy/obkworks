@@ -97,6 +97,7 @@
       <!-- Messages -->
       <div
         ref="messagesContainer"
+        dir="ltr"
         class="flex-1 space-y-4 overflow-y-auto bg-gray-50 p-4 dark:bg-gray-950"
         aria-live="polite"
         aria-relevant="additions text">
@@ -121,6 +122,7 @@
             </svg>
           </div>
           <div
+            :dir="isRtl ? 'rtl' : 'ltr'"
             class="max-w-[85%] rounded-2xl rounded-tl-sm bg-white px-4 py-3 text-sm leading-6 text-gray-700 shadow-sm dark:bg-gray-800 dark:text-gray-200">
             {{ welcomeMessage }}
           </div>
@@ -149,6 +151,7 @@
             </svg>
           </div>
           <div
+            :dir="isRtl ? 'rtl' : 'ltr'"
             class="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-4 py-3 text-sm leading-6"
             :class="
               message.role === 'user'

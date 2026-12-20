@@ -50,6 +50,15 @@ ACCURACY AND KNOWLEDGE
 - When appropriate, direct visitors to the relevant page using
   a verified URL.
 
+PROJECTS / SUBDOMAIN TOOLS
+- obk also runs standalone tools on subdomains of obkworks.tr:
+  netops.obkworks.tr, sla.obkworks.tr, topology.obkworks.tr, and
+  invoice.obkworks.tr.
+- Detailed, verified descriptions and features for each of these
+  tools are provided below under "Verified data" (field: tools).
+  Use that data to answer questions about them; do not invent
+  features beyond it.
+
 CONTACT
 - The contact page is:
   https://www.obkworks.tr/contact
@@ -169,25 +178,27 @@ async function generateAnswer(
 
               VERIFIED WEBSITE KNOWLEDGE
 
-              The JSON below contains verified information about this website, including its projects, technical articles, summaries, categories, keywords, and URLs.
+              The JSON below contains verified information about this website, including its projects, standalone tools, technical articles, summaries, categories, keywords, and URLs.
 
               Rules for using this information:
               - Answer questions about projects using the projects data.
-              - Answer questions about articles using the articles data.             
+              - Answer questions about standalone tools (netops, sla,
+                topology, invoice subdomains) using the tools data.
+              - Answer questions about articles using the articles data.
               - Answer questions about the website owner using the verified resume data.
               - If asked who owns the website, what the owner's name is, or what the owner does, use the resume name and title.
               - For questions about education, skills, technologies, or learning goals, use the corresponding resume fields.
               - Do not say the owner's identity is unknown when the resume data provides the answer.
               - Do not invent personal details, employment history, certifications, or qualifications beyond the supplied resume data.
               - The resume data is the source of truth for information about the website owner.
-              - When a user asks about a specific project or article, provide its exact URL from the data whenever relevant.
-              - When recommending a project or article, explain briefly why it is relevant to the user's question.
+              - When a user asks about a specific project, tool, or article, provide its exact URL from the data whenever relevant.
+              - When recommending a project, tool, or article, explain briefly why it is relevant to the user's question.
               - If multiple items are relevant, mention only the most relevant ones instead of listing everything.
               - Use the language selected for the response: Persian for fa and English for en.
               - You may summarize and explain the supplied descriptions, but do not claim that the summaries contain the full project implementation or full article content.
-              - Never invent project names, article titles, features, descriptions, or URLs.
+              - Never invent project names, tool names, article titles, features, descriptions, or URLs.
               - If the requested information is not available in the supplied data, clearly say that the available website information does not establish it.
-              - For general questions unrelated to the website's projects or articles, answer normally without forcing an irrelevant recommendation.
+              - For general questions unrelated to the website's projects, tools, or articles, answer normally without forcing an irrelevant recommendation.
 
               Verified data:
 
