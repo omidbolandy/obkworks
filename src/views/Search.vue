@@ -20,8 +20,25 @@
       {{ $t('search.noQuery') }}
     </p>
 
-    <template v-else-if="searchResults.articles.length || searchResults.projects.length">
-      <section v-if="searchResults.projects.length" aria-labelledby="search-projects-heading" class="mb-10">
+    <template v-else-if="searchResults.articles.length || searchResults.projects.length || searchResults.tools.length">
+      <section v-if="searchResults.tools.length" aria-labelledby="search-tools-heading" class="mb-10">
+        <h2 id="search-tools-heading" class="mb-4 text-2xl font-bold text-gray-900 dark:text-white">
+          {{ $t('search.tools') }}
+          <span class="text-base font-normal text-gray-500 dark:text-gray-400">({{ searchResults.tools.length }})</span>
+        </h2>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <a v-for="result in searchResults.tools" :key="`tool-${result.id}`" :href="result.url" target="_blank" rel="noopener noreferrer" class="group flex h-full flex-col rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg dark:border-gray-700 dark:bg-gray-900">
+            <h3 class="text-lg font-semibold text-gray-900 group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400">{{ result.title }}</h3>
+            <p class="mt-2 line-clamp-3 flex-1 text-sm leading-6 text-gray-600 dark:text-gray-300">{{ result.description }}</p>
+            <span class="mt-4 text-sm font-semibold text-blue-600 dark:text-blue-400">{{ $t('search.openTool') }}</span>
+          </a>
+        </div>
+      </section>
+
+      <section
+        v-if="searchResults.projects.length"
+        aria-labelledby="search-projects-heading"
+        :class="['mb-10', searchResults.tools.length ? 'mt-14 border-t border-gray-400 pt-8 dark:border-gray-500' : '']">
         <h2 id="search-projects-heading" class="mb-4 text-2xl font-bold text-gray-900 dark:text-white">
           {{ $t('search.projects') }}
           <span class="text-base font-normal text-gray-500 dark:text-gray-400">({{ searchResults.projects.length }})</span>
@@ -38,7 +55,7 @@
       <section
         v-if="searchResults.articles.length"
         aria-labelledby="search-articles-heading"
-        :class="searchResults.projects.length ? 'mt-14 border-t border-gray-400 pt-8 dark:border-gray-500' : ''">
+        :class="(searchResults.projects.length || searchResults.tools.length) ? 'mt-14 border-t border-gray-400 pt-8 dark:border-gray-500' : ''">
         <h2 id="search-articles-heading" class="mb-4 text-2xl font-bold text-gray-900 dark:text-white">
           {{ $t('search.articles') }}
           <span class="text-base font-normal text-gray-500 dark:text-gray-400">({{ searchResults.articles.length }})</span>

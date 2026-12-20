@@ -712,6 +712,8 @@ const messages = {
             noResults: 'No articles or projects matched your search.',
             noQuery: 'Type something to search the articles and projects.',
             openResult: 'Open result',
+            tools: "Tools",
+            openTool: "Open tool",
         },
         // todo page en language
         todo: {
@@ -2896,6 +2898,8 @@ const messages = {
             noResults: 'مقاله یا پروژه‌ای مطابق جست‌وجوی شما پیدا نشد.',
             noQuery: 'برای جست‌وجو در مقالات و پروژه‌ها چیزی بنویسید.',
             openResult: 'مشاهده نتیجه',
+            tools:"ابزارها",
+            openTool:"باز کردن ابزار",
         },
         // todo page fa language
         todo: {

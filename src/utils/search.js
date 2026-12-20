@@ -1,5 +1,6 @@
 import { articles } from '../data/articlesData';
 import { projects } from '../data/projectsData';
+import { externalTools } from '../data/externalToolsData';
 import { localizeField } from '../views/utils/localization';
 
 const normalizeText = (value) => String(value || '').toLocaleLowerCase();
@@ -20,7 +21,7 @@ const matchesQuery = (values, query) => {
 export const searchContent = (query, locale, translate) => {
     const normalizedQuery = normalizeText(query).trim().slice(0, MAX_QUERY_LENGTH);
     if (!normalizedQuery) {
-        return { articles: [], projects: [] };
+        return { articles: [], projects: [], tools: [] };
     }
 
     const matchingArticles = articles
@@ -52,5 +53,17 @@ export const searchContent = (query, locale, translate) => {
             project.keywords || [],
         ], normalizedQuery));
 
-    return { articles: matchingArticles, projects: matchingProjects };
+    const matchingTools = externalTools
+        .map((tool) => ({
+            ...tool,
+            title: localizeField(tool.title, locale),
+            description: localizeField(tool.description, locale),
+        }))
+        .filter((tool) => matchesQuery([
+            tool.title,
+            tool.description,
+            tool.keywords || [],
+        ], normalizedQuery));
+
+    return { articles: matchingArticles, projects: matchingProjects, tools: matchingTools };
 };
