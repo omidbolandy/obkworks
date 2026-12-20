@@ -102,39 +102,131 @@ export function updateSeo(route, locale = 'en', options = {}) {
     upsertLink('alternate', canonicalUrl, 'x-default');
 
     upsertJsonLd('person', {
-        '@context': 'https://schema.org',
-        '@type': 'Person',
-        '@id': `${SITE_URL}/#person`,
-        name: 'Omid Bolandy Natag',
-        alternateName: ['امید بلندی نتاج', 'obkworks'],
-        url: SITE_URL,
-        image: DEFAULT_IMAGE,
-        jobTitle: 'Network Specialist & Frontend Developer',
-        sameAs: [
-            'https://github.com/omidbolandy',
-            'https://www.linkedin.com/in/omid-bolandy',
-            'https://t.me/obkWorksBot',
-            'https://automation.obkworks.tr',
-            'https://docs.obkworks.tr',
-            'https://downloads.obkworks.tr',
-            'https://company.obkworks.tr',
-            'https://store.obkworks.tr',
-            'https://helpdesk.obkworks.tr',
-        ],
-        knowsAbout: [
-            'Cisco Networking',
-            'Windows Server',
-            'Vue.js',
-            'Tailwind CSS',
-            'IT Infrastructure',
-        ],
-    });
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${SITE_URL}/#person`,
+    name: 'Omid Bolandy Natag',
+    alternateName: ['امید بلندی نتاج', 'obkworks'],
+    url: SITE_URL,
+    image: DEFAULT_IMAGE,
+    jobTitle: 'Network Specialist & Frontend Developer',
+    sameAs: [
+        'https://github.com/omidbolandy',
+        'https://www.linkedin.com/in/omid-bolandy',
+        'https://t.me/obkWorksBot',
+        'https://automation.obkworks.tr',
+        'https://docs.obkworks.tr',
+        'https://downloads.obkworks.tr',
+        'https://company.obkworks.tr',
+        'https://store.obkworks.tr',
+        'https://helpdesk.obkworks.tr',
+        'https://topology.obkworks.tr',
+        'https://sla.obkworks.tr',
+        'https://netops.obkworks.tr',
+        'https://invoice.obkworks.tr',
+    ],
+    knowsAbout: [
+        'Cisco Networking',
+        'Windows Server',
+        'Vue.js',
+        'Tailwind CSS',
+        'IT Infrastructure',
+    ],
+});
 
     upsertJsonLd('breadcrumb', {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: getBreadcrumbs(route, normalizedLocale),
     });
+}
+
+function injectWebSite() {
+    upsertJsonLd('website', {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: SITE_NAME,
+        publisher: { '@id': `${SITE_URL}/#person` },
+        potentialAction: {
+            '@type': 'SearchAction',
+            target: {
+                '@type': 'EntryPoint',
+                urlTemplate: `${SITE_URL}/search?q={search_term_string}`,
+            },
+            'query-input': 'required name=search_term_string',
+        },
+    });
+}
+
+function injectRelatedTools() {
+    upsertJsonLd('software-apps', {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'WebApplication',
+                '@id': 'https://topology.obkworks.tr/#app',
+                name: 'Network Topology Tool',
+                url: 'https://topology.obkworks.tr',
+                applicationCategory: 'NetworkingApplication',
+                operatingSystem: 'Web',
+                description: [
+                    { '@language': 'fa', '@value': 'ابزار طراحی و مستندسازی توپولوژی شبکه' },
+                    { '@language': 'en', '@value': 'Network topology design and documentation tool' },
+                ],
+                author: { '@id': `${SITE_URL}/#person` },
+                isPartOf: { '@id': `${SITE_URL}/#person` },
+            },
+            {
+                '@type': 'WebApplication',
+                '@id': 'https://sla.obkworks.tr/#app',
+                name: 'SLA Calculator',
+                url: 'https://sla.obkworks.tr',
+                applicationCategory: 'BusinessApplication',
+                operatingSystem: 'Web',
+                description: [
+                    { '@language': 'fa', '@value': 'ابزار محاسبه و مدیریت SLA' },
+                    { '@language': 'en', '@value': 'SLA calculation and management tool' },
+                ],
+                author: { '@id': `${SITE_URL}/#person` },
+                isPartOf: { '@id': `${SITE_URL}/#person` },
+            },
+            {
+                '@type': 'WebApplication',
+                '@id': 'https://netops.obkworks.tr/#app',
+                name: 'NetOps Documentation Tool',
+                url: 'https://netops.obkworks.tr',
+                applicationCategory: 'NetworkingApplication',
+                operatingSystem: 'Web',
+                description: [
+                    { '@language': 'fa', '@value': 'ابزار مستندسازی و مدیریت زیرساخت شبکه؛ ثبت و نگهداری اطلاعات دستگاه‌های شبکه و جزئیات پیکربندی هرکدام' },
+                    { '@language': 'en', '@value': 'Network infrastructure documentation and management tool for recording devices and their configuration details' },
+                ],
+                author: { '@id': `${SITE_URL}/#person` },
+                isPartOf: { '@id': `${SITE_URL}/#person` },
+            },
+            {
+                '@type': 'WebApplication',
+                '@id': 'https://invoice.obkworks.tr/#app',
+                name: 'Invoice Tool',
+                url: 'https://invoice.obkworks.tr',
+                applicationCategory: 'BusinessApplication',
+                operatingSystem: 'Web',
+                description: [
+                    { '@language': 'fa', '@value': 'ابزار صدور و مدیریت فاکتور' },
+                    { '@language': 'en', '@value': 'Invoice generation and management tool' },
+                ],
+                author: { '@id': `${SITE_URL}/#person` },
+                isPartOf: { '@id': `${SITE_URL}/#person` },
+            },
+        ],
+    });
+}
+
+export function injectStaticSeo() {
+    injectWebSite();
+    injectRelatedTools();
 }
 
 export function updateArticleSeo(route, locale, article, title, description) {

@@ -35,7 +35,8 @@
     <!-- Author -->
     <meta name="author" content="Omid Bolandy Natag | امید بلندی نتاج" />
     <meta name="keywords" content="امید بلندی نتاج, Omid Bolandy Natag, obkworks, obkworks.tr, متخصص شبکه, Network Specialist, شبکه سیسکو, Cisco Networking Labs, Windows Server, زیرساخت فناوری اطلاعات, IT Infrastructure Tools, IP Subnet Calculator, RAID Calculator, CCTV Storage Calculator, مقالات شبکه, Network Administration, Vue.js Developer" />
-    
+    <!-- SEO: Structured Data (JSON-LD) -->
+    <!-- Person: author identity + external profiles (sameAs) -->
     <script type="application/ld+json" data-seo-schema="person">
     {
         "@context": "https://schema.org",
@@ -55,8 +56,95 @@
             "https://company.obkworks.tr",
             "https://store.obkworks.tr",
             "https://helpdesk.obkworks.tr",
+            "https://topology.obkworks.tr",
+            "https://sla.obkworks.tr",
+            "https://netops.obkworks.tr",
+            "https://invoice.obkworks.tr"
         ],
         "knowsAbout": ["Cisco Networking", "Windows Server", "Vue.js", "IT Infrastructure"]
+    }
+    </script>
+    <!-- WebSite: site search action for Google Sitelinks Search Box -->
+    <script type="application/ld+json" data-seo-schema="website">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://www.obkworks.tr/#website",
+        "url": "https://www.obkworks.tr/",
+        "name": "obkworks",
+        "publisher": { "@id": "https://www.obkworks.tr/#person" },
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://www.obkworks.tr/search?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+    <!-- WebApplication (@graph): related subdomains/tools (topology, sla, netops, invoice) -->
+    <script type="application/ld+json" data-seo-schema="software-apps">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebApplication",
+                "@id": "https://topology.obkworks.tr/#app",
+                "name": "Network Topology Tool",
+                "url": "https://topology.obkworks.tr",
+                "applicationCategory": "NetworkingApplication",
+                "operatingSystem": "Web",
+                "description": [
+                    { "@language": "fa", "@value": "ابزار طراحی و مستندسازی توپولوژی شبکه" },
+                    { "@language": "en", "@value": "Network topology design and documentation tool" }
+                ],
+                "author": { "@id": "https://www.obkworks.tr/#person" },
+                "isPartOf": { "@id": "https://www.obkworks.tr/#person" }
+            },
+            {
+                "@type": "WebApplication",
+                "@id": "https://sla.obkworks.tr/#app",
+                "name": "SLA Calculator",
+                "url": "https://sla.obkworks.tr",
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web",
+                "description": [
+                    { "@language": "fa", "@value": "ابزار محاسبه و مدیریت SLA" },
+                    { "@language": "en", "@value": "SLA calculation and management tool" }
+                ],
+                "author": { "@id": "https://www.obkworks.tr/#person" },
+                "isPartOf": { "@id": "https://www.obkworks.tr/#person" }
+            },
+            {
+                "@type": "WebApplication",
+                "@id": "https://netops.obkworks.tr/#app",
+                "name": "NetOps Documentation Tool",
+                "url": "https://netops.obkworks.tr",
+                "applicationCategory": "NetworkingApplication",
+                "operatingSystem": "Web",
+                "description": [
+                    { "@language": "fa", "@value": "ابزار مستندسازی و مدیریت زیرساخت شبکه؛ ثبت و نگهداری اطلاعات دستگاه‌های شبکه و جزئیات پیکربندی هرکدام" },
+                    { "@language": "en", "@value": "Network infrastructure documentation and management tool for recording devices and their configuration details" }
+                ],
+                "author": { "@id": "https://www.obkworks.tr/#person" },
+                "isPartOf": { "@id": "https://www.obkworks.tr/#person" }
+            },
+            {
+                "@type": "WebApplication",
+                "@id": "https://invoice.obkworks.tr/#app",
+                "name": "Invoice Tool",
+                "url": "https://invoice.obkworks.tr",
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web",
+                "description": [
+                    { "@language": "fa", "@value": "ابزار صدور و مدیریت فاکتور" },
+                    { "@language": "en", "@value": "Invoice generation and management tool" }
+                ],
+                "author": { "@id": "https://www.obkworks.tr/#person" },
+                "isPartOf": { "@id": "https://www.obkworks.tr/#person" }
+            }
+        ]
     }
     </script>
     <!-- robots meta -->
