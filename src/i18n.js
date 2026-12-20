@@ -558,7 +558,14 @@ const messages = {
             quickAccess: 'Quick access',
             functionalSites: 'Functional sites',
             tagline: "Personal portfolio featuring networking projects, front-end applications, WordPress websites, technical articles, and IT infrastructure tools, developed using Vue.js and Tailwind CSS, and hosted on Vercel.",
-            copyright: '© 2026 obk Portfolio. All rights reserved.',
+            copyright: '© {year} obk Portfolio. All rights reserved.',
+            toolsAccess: "Tools",
+            tools: {
+              topology: "Topology",
+              sla: "SLA",
+              netops: "NetOps",
+              invoice: "Invoice",
+            }
         },
         // bmiCalculator page en language
         bmiCalculator: {
@@ -643,7 +650,9 @@ const messages = {
                 github: "Github",
                 linkedin: "Linkedin",
                 copyEmail: "Copy Email Address",
-                copied: "Copied!"
+                copied: "Copied!",
+                status: "Status",
+                statusText: "All systems normal",
             },
             education: {
                 sectionTitle: "Academic Education",
@@ -2062,7 +2071,13 @@ const messages = {
                 subtitle: "Secure and direct deposit on the BNB Smart Chain",
                 warning: "Please deposit ONLY Tether (USDT) on the BEP20 (BNB Smart Chain) network.",
                 alt: "USDT BNB Smart Chain BEP20 QR Code"
-              }
+              },
+              solana: {
+                title: "Solana (SPL)",
+                subtitle: "Send via the Solana network",
+                warning: "Only send via the Solana (SPL) network; sending from other networks will result in loss of funds.",
+                alt: "Solana address QR code"
+              },
             }
         },
         // map page en language
@@ -2726,7 +2741,14 @@ const messages = {
             quickAccess: 'دسترسی سریع',
             functionalSites: 'ابزارها',
             tagline: "نمونه‌کارهای شخصی شامل پروژه‌های شبکه، برنامه‌های فرانت‌اند، وب‌سایت‌های وردپرسی، مقالات تخصصی و ابزارهای زیرساخت IT، توسعه‌یافته با Vue.js و Tailwind CSS و میزبانی‌شده روی Vercel.",
-            copyright: '© 2026  نمونه کار های  obk. تمامی حقوق محفوظ است.',
+            copyright: "© {year} نمونه کار های obk. تمامی حقوق محفوظ است.",
+            toolsAccess: "ابزارها",
+            tools: {
+              topology: "توپولوژی",
+              sla: "SLA",
+              netops: "نت‌اپس",
+              invoice: "فاکتور",
+            }
         },
         // bmiCalculator page fa language
         bmiCalculator: {
@@ -2812,7 +2834,9 @@ const messages = {
                 github: "Github",
                 linkedin: "Linkedin",
                 copyEmail: "کپی آدرس ایمیل",
-                copied: "کپی شد!"
+                copied: "کپی شد!",
+                status: "وضعیت سرویس‌ها",
+                statusText: "همه سرویس‌ها سالم است"
             },
             education: {
                 sectionTitle: "تحصیلات دانشگاهی",
@@ -4295,7 +4319,13 @@ const messages = {
                 subtitle: "واریز امن و مستقیم روی شبکه بایننس (BNB Smart Chain)",
                 warning: "لطفاً فقط رمزارز USDT (تتر) روی شبکه BEP20 (BNB Smart Chain) واریز کنید.",
                 alt: "بارکد واریز تتر شبکه بایننس BEP20"
-              }
+              },
+              solana: {
+                title: "سولانا (SPL)",
+                subtitle: "واریز با شبکه‌ی سولانا",
+                warning: "فقط از شبکه‌ی سولانا (SPL) واریز کنید؛ واریز از شبکه‌های دیگر باعث از دست رفتن وجه می‌شود.",
+                alt: "کد QR آدرس سولانا"
+              },
             }
         },
         // map page fa language

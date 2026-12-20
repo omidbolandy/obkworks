@@ -143,6 +143,17 @@ The website features a responsive interface, Persian (RTL) and English (LTR) lan
 
 ---
 
+## 🧰 Infrastructure & Business Tools
+
+Standalone tools built to support network documentation, service management, and daily operations.
+
+- 🔧 [obk | NetOps](https://netops.obkworks.tr) — Network infrastructure documentation & device management
+- 🗺️ [obk | Topology](https://topology.obkworks.tr) — Network topology design & documentation
+- 📊 [obk | SLA](https://sla.obkworks.tr) — SLA calculation & management
+- 🧾 [obk | Invoice](https://invoice.obkworks.tr) — Invoice generation & management
+
+---
+
 ## 🌐 WordPress Websites & Services
 
 - 🛒 [obk | Store](https://store.obkworks.tr)
