@@ -65,8 +65,16 @@
         
           <!-- Search Dropdown Results -->
           <div v-if="searchOpen && searchQuery.trim()" class="absolute inset-x-0 top-full z-30 mt-2 max-h-[min(70vh,28rem)] overflow-y-auto rounded-xl border border-gray-200 bg-white p-2 shadow-xl dark:border-gray-700 dark:bg-gray-800">
-            <template v-if="previewArticles.length || previewProjects.length">
-              <section v-if="previewProjects.length">
+            <template v-if="previewArticles.length || previewProjects.length || previewTools.length">
+              <section v-if="previewTools.length">
+                <h2 class="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ $t('search.tools') }}</h2>
+                <a v-for="result in previewTools" :key="`tool-${result.id}`" :href="result.url" target="_blank" rel="noopener noreferrer" @click="closeSearch" class="block rounded-lg px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">
+                  <span class="block truncate text-sm font-semibold text-gray-900 dark:text-white">{{ result.title }}</span>
+                  <span class="mt-1 block line-clamp-1 text-xs text-gray-500 dark:text-gray-400">{{ result.description }}</span>
+                </a>
+              </section>
+
+              <section v-if="previewProjects.length" :class="previewTools.length ? 'mt-4 border-t border-gray-200 pt-3 dark:border-gray-700' : ''">
                 <h2 class="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ $t('search.projects') }}</h2>
                 <router-link v-for="result in previewProjects" :key="`project-${result.id}`" :to="result.path" @click="closeSearch" class="block rounded-lg px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">
                   <span class="block truncate text-sm font-semibold text-gray-900 dark:text-white">{{ result.title }}</span>
@@ -91,7 +99,7 @@
         </div>
       
         <!-- Action Controls Group -->
-        <div class="relative flex items-center gap-1 sm:gap-2">
+        <div class="relative flex items-center gap-1 max-[336px]:gap-0.5 sm:gap-2">
           
           <!-- Mobile Search Toggle Button -->
           <button
@@ -99,8 +107,8 @@
             type="button"
             :aria-label="$t('nav.search')"
             @click.stop="expandSearch"
-            class="inline-flex items-center justify-center rounded-xl border border-gray-300 bg-white h-9 w-9 text-blue-500 transition hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-800 dark:text-blue-300 dark:hover:bg-gray-700 sm:hidden">
-            <svg class="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            class="inline-flex items-center justify-center rounded-xl border border-gray-300 bg-white h-9 w-9 max-[336px]:h-7 max-[336px]:w-7 text-blue-500 transition hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-800 dark:text-blue-300 dark:hover:bg-gray-700 sm:hidden">
+            <svg class="h-4 w-4 sm:h-5 sm:w-5 max-[336px]:h-3 max-[336px]:w-3" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m2.1-5.4a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z" />
             </svg>
           </button>
@@ -111,11 +119,11 @@
           type="button"
           @click="toggleLocaleDropdown"
           :aria-expanded="localeDropdownOpen"
-          class="inline-flex h-9 items-center justify-between rounded-xl border border-gray-300 bg-white px-2.5 text-xs font-semibold text-gray-900 transition hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700 sm:text-sm">
+          class="inline-flex h-9 max-[336px]:h-7 items-center justify-between rounded-xl border border-gray-300 bg-white px-2.5 max-[336px]:px-1.5 text-xs max-[336px]:text-[10px] font-semibold text-gray-900 transition hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700 sm:text-sm">
           <span class="sm:hidden">{{ currentLocaleShort }}</span>
           <span class="hidden sm:inline">{{ currentLocaleLabel }}</span>
           <svg
-            class="ms-1 h-3.5 w-3.5 sm:h-4 sm:w-4"
+            class="ms-1 h-3.5 w-3.5 sm:h-4 sm:w-4 max-[336px]:h-2.5 max-[336px]:w-2.5"
             viewBox="0 0 20 20"
             fill="currentColor"
             xmlns="http://www.w3.org/2000/svg">
@@ -164,13 +172,13 @@
           <button
             type="button"
             @click="mobileMenuOpen = !mobileMenuOpen"
-            class="inline-flex items-center justify-center h-9 w-9 text-sm text-gray-500 rounded-xl lg:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+            class="inline-flex items-center justify-center h-9 w-9 max-[336px]:h-7 max-[336px]:w-7 text-sm text-gray-500 rounded-xl lg:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
             aria-controls="mobile-menu"
             :aria-expanded="mobileMenuOpen">
             <span class="sr-only">{{ mobileMenuOpen ? $t("nav.closeMenu") : $t("nav.openMenu") }}</span>
             <svg
               v-if="!mobileMenuOpen"
-              class="w-5 h-5 sm:w-6 sm:h-6"
+              class="w-5 h-5 sm:w-6 sm:h-6 max-[336px]:w-4 max-[336px]:h-4"
               fill="currentColor"
               viewBox="0 0 20 20"
               xmlns="http://www.w3.org/2000/svg">
@@ -181,7 +189,7 @@
             </svg>
             <svg
               v-else
-              class="w-5 h-5 sm:w-6 sm:h-6"
+              class="w-5 h-5 sm:w-6 sm:h-6 max-[336px]:w-4 max-[336px]:h-4"
               fill="currentColor"
               viewBox="0 0 20 20"
               xmlns="http://www.w3.org/2000/svg">
@@ -279,6 +287,9 @@ export default {
     },
     previewProjects() {
       return this.searchResults.projects.slice(0, 3);
+    },
+    previewTools() {
+      return this.searchResults.tools.slice(0, 3);
     },
   },
   watch: {
