@@ -35,6 +35,12 @@ const routes = [
         component: Projects,
         meta: { title: 'Projects | obkworks', description: { fa: 'مشاهده و بررسی تمام پروژه ها، اپلیکیشن های تحت وب، لابراتوارهای شبکه و ابزارهای محاسباتی زیر ساخت IT.', en: 'Explore interactive web apps, hands-on network lab configurations, and IT infrastructure tools.' } }
     },
+    // Tools Route
+    {
+        path: '/Tools', name: 'Tools',
+        component: () => import('../views/Tools.vue'),
+        meta: { title: 'Tools | obkworks', description: { fa: 'ابزارهای آنلاین obkworks شامل طراحی توپولوژی شبکه، ردیابی SLA، مدیریت زیرساخت شبکه و صدور فاکتور.', en: 'obkworks online tools: network topology designer, SLA tracker, network infrastructure management, and invoice generator.' } }
+    },
     // Front-End Projects
     {
         path: '/Projects/Front-End/FinancialCalculator', name: 'FinancialCalculator',

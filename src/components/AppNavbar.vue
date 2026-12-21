@@ -217,10 +217,64 @@
             }}</router-link>
           </li>
           <li
-            class="block rounded px-3 py-2 text-gray-900 hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700 lg:px-0 lg:py-0 lg:hover:bg-transparent lg:dark:hover:bg-transparent">
-            <router-link to="/Projects" @click="mobileMenuOpen = false">{{
-              $t("nav.projects")
-            }}</router-link>
+            class="relative"
+            ref="workDropdown"
+            @mouseenter="openWorkMenuOnHover"
+            @mouseleave="closeWorkMenuOnHover">
+            <button
+              type="button"
+              @click.stop="toggleWorkMenu"
+              :aria-expanded="workMenuOpen"
+              :class="isWorkActive ? 'text-blue-500' : 'text-gray-900 dark:text-white'"
+              class="flex w-full items-center justify-between gap-1.5 rounded px-3 py-2 leading-6 transition hover:bg-gray-100 dark:hover:bg-gray-700 lg:w-auto lg:justify-start lg:rounded-none lg:px-0 lg:py-0 lg:hover:bg-transparent lg:dark:hover:bg-transparent lg:hover:text-blue-600 lg:dark:hover:text-blue-400">
+              <span class="leading-6">{{ $t("nav.work") }}</span>
+              <svg
+                class="h-4 w-4 shrink-0 self-center transition-transform duration-200"
+                :class="workMenuOpen ? 'rotate-180' : ''"
+                viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z" clip-rule="evenodd" />
+              </svg>
+            </button>
+
+            <div
+              v-show="workMenuOpen"
+              class="mt-1 lg:absolute lg:start-0 lg:top-full lg:z-30 lg:w-72 lg:pt-3">
+              <div class="flex flex-col gap-1 ps-2 lg:gap-1.5 lg:rounded-2xl lg:border lg:border-gray-200 lg:bg-white lg:p-2 lg:shadow-xl lg:ps-0 dark:lg:border-gray-700 dark:lg:bg-gray-800">
+                <router-link
+                  to="/Projects"
+                  @click="closeWorkMenu(); mobileMenuOpen = false"
+                  class="group flex items-center gap-3 rounded-xl px-3 py-2.5 transition hover:bg-blue-50 dark:hover:bg-blue-950/30">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-300">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3.5" y="4.5" width="17" height="6" rx="1.4" />
+                      <rect x="3.5" y="13.5" width="17" height="6" rx="1.4" />
+                    </svg>
+                  </span>
+                  <span class="flex flex-col">
+                    <span class="text-sm font-semibold text-gray-900 group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400">{{ $t("nav.projects") }}</span>
+                    <span class="text-xs text-gray-500 dark:text-gray-400">{{ $t("nav.projectsHint") }}</span>
+                  </span>
+                </router-link>
+
+                <router-link
+                  to="/Tools"
+                  @click="closeWorkMenu(); mobileMenuOpen = false"
+                  class="group flex items-center gap-3 rounded-xl px-3 py-2.5 transition hover:bg-blue-50 dark:hover:bg-blue-950/30">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-purple-100 text-purple-600 dark:bg-purple-900/40 dark:text-purple-300">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="7" height="7" rx="1.4" />
+                      <rect x="14" y="3" width="7" height="7" rx="1.4" />
+                      <rect x="3" y="14" width="7" height="7" rx="1.4" />
+                      <rect x="14" y="14" width="7" height="7" rx="1.4" />
+                    </svg>
+                  </span>
+                  <span class="flex flex-col">
+                    <span class="text-sm font-semibold text-gray-900 group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400">{{ $t("nav.tools") }}</span>
+                    <span class="text-xs text-gray-500 dark:text-gray-400">{{ $t("nav.toolsHint") }}</span>
+                  </span>
+                </router-link>
+              </div>
+            </div>
           </li>
           <li
             class="block rounded px-3 py-2 text-gray-900 hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700 lg:px-0 lg:py-0 lg:hover:bg-transparent lg:dark:hover:bg-transparent">
@@ -264,6 +318,7 @@ export default {
     return {
       mobileMenuOpen: false,
       localeDropdownOpen: false,
+      workMenuOpen: false,
       searchOpen: false,
       searchQuery: "",
       searchExpanded: false,
@@ -291,6 +346,10 @@ export default {
     previewTools() {
       return this.searchResults.tools.slice(0, 3);
     },
+    isWorkActive() {
+      const path = this.$route.path.toLowerCase();
+      return path.startsWith("/projects") || path.startsWith("/tools");
+    },
   },
   watch: {
     searchQuery(val) {
@@ -314,14 +373,40 @@ export default {
     handleDocumentClick(event) {
       const dropdown = this.$refs.localeDropdown;
       const searchContainer = this.$refs.searchContainer;
+      const workDropdown = this.$refs.workDropdown;
       if (dropdown && !dropdown.contains(event.target)) {
         this.closeLocaleDropdown();
+      }
+      if (workDropdown && !workDropdown.contains(event.target)) {
+        this.closeWorkMenu();
       }
       if (searchContainer && !searchContainer.contains(event.target)) {
       if (!this.isTyping) {
         this.closeSearch();
       }
     }
+    },
+    toggleWorkMenu() {
+      this.workMenuOpen = !this.workMenuOpen;
+    },
+    closeWorkMenu() {
+      clearTimeout(this._workMenuCloseTimer);
+      this.workMenuOpen = false;
+    },
+    supportsHover() {
+      return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    },
+    openWorkMenuOnHover() {
+      if (!this.supportsHover()) return;
+      clearTimeout(this._workMenuCloseTimer);
+      this.workMenuOpen = true;
+    },
+    closeWorkMenuOnHover() {
+      if (!this.supportsHover()) return;
+      clearTimeout(this._workMenuCloseTimer);
+      this._workMenuCloseTimer = setTimeout(() => {
+        this.workMenuOpen = false;
+      }, 200);
     },
     closeSearch() {
       this.searchOpen = false;
@@ -367,6 +452,7 @@ export default {
   },
   beforeUnmount() {
     document.removeEventListener("click", this.handleDocumentClick);
+    clearTimeout(this._workMenuCloseTimer);
   },
 };
 </script>

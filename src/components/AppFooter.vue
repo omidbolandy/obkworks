@@ -44,6 +44,9 @@
               <router-link class="hover:underline" to="/Projects">{{ $t("nav.projects") }}</router-link>
             </li>
             <li class="mb-1.5 md:mb-2">
+              <router-link class="hover:underline" to="/Tools">{{ $t("nav.tools") }}</router-link>
+            </li>
+            <li class="mb-1.5 md:mb-2">
               <router-link class="hover:underline" to="/wordpress">{{ $t("nav.wordpress") }}</router-link>
             </li>
             <li class="mb-1.5 md:mb-2">

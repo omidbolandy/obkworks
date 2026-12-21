@@ -14,7 +14,7 @@
     <!-- tabs -->
     <div class="mb-6 lg:hidden">
       <div
-        class="grid grid-cols-3 gap-2 rounded-2xl border border-gray-200/70 bg-white/80 p-1.5 shadow-sm dark:border-gray-700 dark:bg-gray-900/70">
+        class="grid grid-cols-3 gap-[2px] rounded-2xl border border-gray-200/70 bg-white/80 p-1.5 shadow-sm dark:border-gray-700 dark:bg-gray-900/70">
         <button v-for="tab in tabs" :key="tab.key" type="button" @click="activeTab = tab.key" :class="[
           'rounded-xl px-2 py-2 text-xs font-semibold transition-colors duration-200 sm:text-sm',
           activeTab === tab.key

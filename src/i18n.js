@@ -38,7 +38,11 @@ const messages = {
             calendar: 'Calendar',
             modals: 'Modals',
             openMenu: "Open main menu",
-            closeMenu: "Close main menu"
+            closeMenu: "Close main menu",
+            work:"Works",
+            tools:"Tools",
+            projectsHint:"Frontend apps, networking labs & IT infrastructure tools",
+            toolsHint:"Standalone online tools",
         },
         qrBarcodeGenerator: {
             title: 'Test Page for QR & Barcode Generator',
@@ -588,6 +592,12 @@ const messages = {
                 obese: 'Obese',
             },
         },
+        toolsPage: {
+            title: "My Online Tools",
+            description: "A collection of standalone web tools I've built for network design, infrastructure management, and IT operations.",
+            linkText: "Open tool",
+            statusText: "Online",
+        },
         // home page en language
         home: {
             hero: {
@@ -595,7 +605,10 @@ const messages = {
                 name: "Omid Bolandy Natag",
                 title: "Network and Infrastructure Engineer and Front-End Developer",
                 description: "Welcome to my website — where the stable world of network infrastructure and virtualization expertise merges with modern front-end development. Specializing in Cisco technologies, Microsoft services, and building optimized websites with Vue.js.",
-                projectsButton: "View Projects"
+                projectsButton: "View Projects",
+                availableBadge: "Available for new projects",
+                toolsButton: "Tools",
+                articlesButton: "Articles"
             },
             about: {
                 title: "About Me",
@@ -662,7 +675,17 @@ const messages = {
                 duration: "2021 — 2025",
                 masterDegree: "M.Sc. in Computer Engineering - Software",
                 masterDuration: "2026 – Present",
-            }
+            },
+            cta: {
+                title: "Resilient infrastructure, sharp interfaces — open for engineering roles",
+                description: "From Cisco routing and Windows Server operations to Vue.js and Tailwind CSS frontends, I help teams ship reliable systems without handoff friction. Whether you are hiring full-time or scoping a contract build, share the brief and we can map out the next step.",
+                button: "Start a conversation"
+            },
+            toolsTeaser: {
+                title: "My Online Tools",
+                description: "A set of standalone web tools for network topology design, SLA tracking, infrastructure management, and invoicing.",
+                cta: "View all tools"
+            },
         },
         // weather page en language
         weather: {
@@ -2042,7 +2065,7 @@ const messages = {
         },
         // Donate page
         donate: {
-            button: "Support this project",
+            button: "Donate",
             title: "Support Project Development",
             description: "Your financial support encourages content creation, open-source project development, and website tool improvements.",
             domesticTitle: "Domestic Payment (Iran)",
@@ -2221,7 +2244,11 @@ const messages = {
             calendar: 'تقویم',
             modals: 'مودال‌ها',
             openMenu: "باز کردن منو",
-            closeMenu: "بستن منو"
+            closeMenu: "بستن منو",
+            work:"کارها",
+            tools:"ابزارها",
+            projectsHint:"برنامه‌های فرانت‌اند، آزمایشگاه‌های شبکه و ابزارهای زیرساخت IT",
+            toolsHint:"ابزارهای آنلاین مستقل",
         },
         projects: {
             frontEnd: 'فرانت‌اند',
@@ -2773,6 +2800,14 @@ const messages = {
                 obese: 'چاق',
             },
         },
+        toolsPage: {
+            title: "ابزارهای آنلاین",
+            description: "مجموعه‌ای از ابزارهای آنلاین مستقلی که برای طراحی شبکه، مدیریت زیرساخت و عملیات IT ساخته‌ام.",
+            linkText: "باز کردن ابزار",
+            statusText: "آنلاین",
+
+        },
+
         // home page fa language
         home: {
             hero: {
@@ -2781,7 +2816,10 @@ const messages = {
                 name1: "هستم",
                 title: "مهندس شبکه و زیرساخت و توسعه‌دهنده فرانت‌اند",
                 description: "به وب‌سایت من خوش آمدید؛ جایی برای تلفیق دنیای پایدار زیرساخت شبکه و تخصص مجازی‌سازی با دنیای مدرن فرانت‌اند. متخصص در حوزه‌های سیسکو، سرویس‌های مایکروسافت و توسعه وب‌سایت‌های بهینه با Vue.js.",
-                projectsButton: "مشاهده پروژه‌ها"
+                projectsButton: "مشاهده پروژه‌ها",
+                availableBadge: "آماده‌ی همکاری در پروژه‌های جدید",
+                toolsButton: "ابزارها",
+                articlesButton: "مقالات"
             },
             about: {
                 title: "درباره من",
@@ -2848,6 +2886,16 @@ const messages = {
                 duration: "1400 — 1404",
                 masterDegree: "کارشناسی ارشد مهندسی کامپیوتر - نرم‌افزار",
                 masterDuration: "1405 – اکنون",
+            },
+            cta: {
+                title: "زیرساخت پایدار و رابط‌های دقیق؛ آماده برای همکاری",
+                description: " از طراحی شبکه‌های Cisco و مدیریت Windows Server تا پیاده‌سازی رابط‌های تمیز با Vue.js و Tailwind CSS، در کنار تیم‌ها و کارفرمایان می‌ایستم تا پروژه‌های فنی را بدون اصطکاک تحویل دهم. چه به‌دنبال جذب نیروی تمام‌وقت باشید و چه همکار پروژه‌ای، جزئیات را بفرستید تا مستقیم سراغ اجرا برویم.",
+                button: "شروع گفتگو"
+            },
+            toolsTeaser: {
+                title: "ابزارهای آنلاین من",
+                description: "مجموعه‌ای از ابزارهای آنلاین مستقل برای طراحی توپولوژی شبکه، ردیابی SLA، مدیریت زیرساخت و صدور فاکتور.",
+                cta: "مشاهده همه ابزارها"
             },
         },
         // weather page fa language
@@ -4292,7 +4340,7 @@ const messages = {
         },
         // Donate page
         donate: {
-            button: "حمایت مالی از پروژه",
+            button: "حمایت مالی",
             title: "حمایت از توسعه این پروژه",
             description: "حمایت‌های مالی شما دلگرمی بزرگی برای ادامه تولید محتوا، توسعه پروژه‌های متن‌باز و بهبود ابزارهای این وب‌سایت است.",
             domesticTitle: "پرداخت ریالی (داخلی)",
