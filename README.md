@@ -169,23 +169,27 @@ Standalone tools built to support network documentation, service management, and
 
 ### 🏠 Home Overview
 
-![Home Page](./screenshots/Home.webp)
+<p align="center"><img src="./screenshots/Home.webp" alt="Home Page" width="650"></p>
 
 ### 🛠️ Projects & Infrastructure Tools
 
-![Projects Page](./screenshots/Projects.webp)
+<p align="center"><img src="./screenshots/Projects.webp" alt="Projects Page" width="650"></p>
+
+### 🧰 Infrastructure & Business Tools
+
+<p align="center"><img src="./screenshots/Tools.webp" alt="Tools Page" width="650"></p>
 
 ### 🌐 WordPress Services
 
-![WordPress Services Page](./screenshots/WordPress.webp)
+<p align="center"><img src="./screenshots/WordPress.webp" alt="WordPress Services Page" width="650"></p>
 
 ### 📚 Technical Articles
 
-![Articles Page](./screenshots/Articles.webp)
+<p align="center"><img src="./screenshots/Articles.webp" alt="Articles Page" width="650"></p>
 
 ### 📬 Contact & Support
 
-![Contact Page](./screenshots/Contact.webp)
+<p align="center"><img src="./screenshots/Contact.webp" alt="Contact Page" width="600"></p>
 
 ---
 
