@@ -363,16 +363,36 @@
           </svg>
         </router-link>
       </div>
-      <div class="mt-5 flex flex-wrap gap-2">
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <a
           v-for="tool in localizedTools"
           :key="tool.id"
           :href="tool.url"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 rounded-full border border-gray-200/80 bg-white/60 px-3 py-1.5 text-xs font-semibold text-gray-700 transition hover:border-blue-500/50 hover:text-blue-600 dark:border-gray-700/80 dark:bg-gray-800/60 dark:text-gray-200 dark:hover:border-blue-400/50 dark:hover:text-blue-400">
-          <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
-          {{ tool.shortName }}
+          class="group relative flex flex-col overflow-hidden rounded-2xl border border-gray-200/70 bg-white/70 p-5 shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl dark:border-gray-700/70 dark:bg-gray-900/60"
+          :class="cardStyle(tool.id).hover">
+          <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r" :class="cardStyle(tool.id).bar"></span>
+          <span
+            class="flex h-14 w-14 items-center justify-center rounded-2xl ring-1 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3"
+            :class="cardStyle(tool.id).iconBox">
+            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" v-html="cardStyle(tool.id).icon"></svg>
+          </span>
+          <h3 class="mt-4 flex-1 text-base font-bold text-gray-900 dark:text-white">
+            <bdi>{{ cardStyle(tool.id).title }}</bdi>
+          </h3>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="text-sm font-semibold" :class="cardStyle(tool.id).link">
+              {{ $t("toolsPage.linkText") }}
+            </span>
+            <span
+              class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br text-white shadow-md transition-transform duration-300 group-hover:translate-x-1 group-hover:scale-110 rtl:group-hover:-translate-x-1"
+              :class="cardStyle(tool.id).bar">
+              <svg class="h-4 w-4 rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L20 12l-6.5 7.5M20 12H4" />
+              </svg>
+            </span>
+          </div>
         </a>
       </div>
     </section>
@@ -739,6 +759,52 @@ import logoImg from "@/assets/obk-Logo-2.webp";
 import { externalTools } from "../data/externalToolsData";
 import { localizeField } from "./utils/localization";
 
+const colorStyles = {
+  blue: {
+    bar: "from-blue-500 to-sky-500",
+    hover: "hover:border-blue-400 hover:shadow-blue-500/15 dark:hover:border-blue-500",
+    iconBox: "bg-blue-100 text-blue-600 ring-blue-200/60 dark:bg-blue-900/40 dark:text-blue-300 dark:ring-blue-500/20",
+    link: "text-blue-700 dark:text-blue-300",
+  },
+  purple: {
+    bar: "from-purple-500 to-fuchsia-500",
+    hover: "hover:border-purple-400 hover:shadow-purple-500/15 dark:hover:border-purple-500",
+    iconBox: "bg-purple-100 text-purple-600 ring-purple-200/60 dark:bg-purple-900/40 dark:text-purple-300 dark:ring-purple-500/20",
+    link: "text-purple-700 dark:text-purple-300",
+  },
+  emerald: {
+    bar: "from-emerald-500 to-teal-500",
+    hover: "hover:border-emerald-400 hover:shadow-emerald-500/15 dark:hover:border-emerald-500",
+    iconBox: "bg-emerald-100 text-emerald-600 ring-emerald-200/60 dark:bg-emerald-900/40 dark:text-emerald-300 dark:ring-emerald-500/20",
+    link: "text-emerald-700 dark:text-emerald-300",
+  },
+  amber: {
+    bar: "from-amber-500 to-orange-500",
+    hover: "hover:border-amber-400 hover:shadow-amber-500/15 dark:hover:border-amber-500",
+    iconBox: "bg-amber-100 text-amber-600 ring-amber-200/60 dark:bg-amber-900/40 dark:text-amber-300 dark:ring-amber-500/20",
+    link: "text-amber-700 dark:text-amber-300",
+  },
+};
+
+const homeCards = {
+  netops: {
+    title: "obk NetOps",
+    icon: '<rect x="4" y="4" width="16" height="5" rx="1.2"/><rect x="4" y="14" width="16" height="5" rx="1.2"/><circle cx="7.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="7.5" cy="16.5" r="0.9" fill="currentColor" stroke="none"/>',
+  },
+  topology: {
+    title: "obk Topology",
+    icon: '<circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2V13m0 0L6.5 17m5.5-4l5.5 4"/>',
+  },
+  sla: {
+    title: "SLA Tracker",
+    icon: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  },
+  invoice: {
+    title: "IT Quote & Invoice Generator",
+    icon: '<path d="M7 3h10a1 1 0 011 1v16l-2.5-1.5L13 20l-1.5-1.5L10 20l-2.5-1.5L5 20V4a1 1 0 012-1z"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/>',
+  },
+};
+
 export default {
   name: "HomeView",
   mounted() {
@@ -835,6 +901,13 @@ export default {
     },
   },
   methods: {
+    cardStyle(id) {
+      const color = externalTools.find((tool) => tool.id === id)?.color;
+      return {
+        ...(colorStyles[color] || colorStyles.blue),
+        ...(homeCards[id] || homeCards.invoice),
+      };
+    },
     async copyEmail(text) {
       try {
         if (navigator.clipboard && window.isSecureContext) {
