@@ -5,6 +5,19 @@ import { localizeField } from '../views/utils/localization';
 
 const normalizeText = (value) => String(value || '').toLocaleLowerCase();
 const MAX_QUERY_LENGTH = 120;
+const hubSearchEntry = {
+    id: 'obk-hub',
+    title: {
+        en: 'obk Works Hub — Digital Ecosystem',
+        fa: 'هاب obk Works — اکوسیستم دیجیتال',
+    },
+    description: {
+        en: 'A central directory for obk Works web apps and specialist WordPress portals.',
+        fa: 'درگاه مرکزی برای وب‌اپ‌ها و پورتال‌های تخصصی WordPress در اکوسیستم obk Works.',
+    },
+    url: 'https://hub.obkworks.tr',
+    keywords: ['hub', 'directory', 'digital ecosystem', 'portal', 'هاب', 'درگاه', 'اکوسیستم دیجیتال', 'hub.obkworks.tr'],
+};
 
 const matchesQuery = (values, query) => {
     const normalizedQuery = normalizeText(query).trim();
@@ -53,7 +66,7 @@ export const searchContent = (query, locale, translate) => {
             project.keywords || [],
         ], normalizedQuery));
 
-    const matchingTools = externalTools
+    const matchingTools = [...externalTools, hubSearchEntry]
         .map((tool) => ({
             ...tool,
             title: localizeField(tool.title, locale),
@@ -63,6 +76,7 @@ export const searchContent = (query, locale, translate) => {
             tool.title,
             tool.description,
             tool.keywords || [],
+            tool.url,
         ], normalizedQuery));
 
     return { articles: matchingArticles, projects: matchingProjects, tools: matchingTools };

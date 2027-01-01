@@ -151,6 +151,9 @@ Standalone tools built to support network documentation, service management, and
 - 🗺️ [obk | Topology](https://topology.obkworks.tr) — Network topology design & documentation
 - 📊 [obk | SLA](https://sla.obkworks.tr) — SLA calculation & management
 - 🧾 [obk | Invoice](https://invoice.obkworks.tr) — Invoice generation & management
+- 🔐 [obk | Vault](https://vault.obkworks.tr) — Local-only password vault for network devices
+- ⚡ [obk | PoE Budget Calculator](https://poe.obkworks.tr) — Plan PoE switch budgets with cable-loss estimates
+- 🔋 [obk | UPS Runtime Calculator](https://ups.obkworks.tr) — Estimate battery runtime and VA-to-watts load limits
 
 ---
 

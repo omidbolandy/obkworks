@@ -136,6 +136,28 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
             </svg>
           </router-link>
+
+          <a
+            href="https://hub.obkworks.tr"
+            target="_blank"
+            rel="noopener noreferrer"
+            :aria-label="$t('ecosystemHub.button')"
+            class="group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-xl border border-violet-500/30 bg-gradient-to-r from-violet-500/10 via-indigo-500/10 to-fuchsia-500/10 px-5 py-3 text-sm font-semibold text-violet-800 shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-500/60 hover:from-violet-500/20 hover:via-indigo-500/20 hover:to-fuchsia-500/20 hover:shadow-md active:translate-y-0 dark:border-violet-400/30 dark:from-violet-400/10 dark:via-indigo-400/10 dark:to-fuchsia-400/10 dark:text-violet-300 dark:hover:border-violet-400/50 dark:hover:from-violet-400/20 dark:hover:via-indigo-400/20 dark:hover:to-fuchsia-400/20 motion-reduce:transition-none">
+            <span class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-cyan-400/15 to-transparent transition-transform duration-700 group-hover:translate-x-full rtl:translate-x-full rtl:group-hover:-translate-x-full motion-reduce:transition-none"></span>
+            <svg class="relative z-10 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <circle cx="5" cy="5" r="1.5" />
+              <circle cx="19" cy="5" r="1.5" />
+              <circle cx="5" cy="19" r="1.5" />
+              <circle cx="19" cy="19" r="1.5" />
+              <path d="m9.9 9.9-3.8-3.8m7.9 3.8 3.8-3.8m-7.9 7.9-3.8 3.8m7.9-3.8 3.8 3.8" />
+            </svg>
+            <span class="relative z-10">{{ $t('ecosystemHub.button') }}</span>
+            <svg class="relative z-10 h-4 w-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 4h6v6m-11 3L20 4" />
+              <path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" />
+            </svg>
+          </a>
         </div>
       </div>
 
@@ -379,7 +401,7 @@
             <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" v-html="cardStyle(tool.id).icon"></svg>
           </span>
           <h3 class="mt-4 flex-1 text-base font-bold text-gray-900 dark:text-white">
-            <bdi>{{ cardStyle(tool.id).title }}</bdi>
+            <bdi>{{ tool.shortName }}</bdi>
           </h3>
           <div class="mt-4 flex items-center justify-between">
             <span class="text-sm font-semibold" :class="cardStyle(tool.id).link">
@@ -784,24 +806,53 @@ const colorStyles = {
     iconBox: "bg-amber-100 text-amber-600 ring-amber-200/60 dark:bg-amber-900/40 dark:text-amber-300 dark:ring-amber-500/20",
     link: "text-amber-700 dark:text-amber-300",
   },
+  rose: {
+    bar: "from-rose-500 to-pink-500",
+    hover: "hover:border-rose-400 hover:shadow-rose-500/15 dark:hover:border-rose-500",
+    iconBox: "bg-rose-100 text-rose-600 ring-rose-200/60 dark:bg-rose-900/40 dark:text-rose-300 dark:ring-rose-500/20",
+    link: "text-rose-700 dark:text-rose-300",
+  },
+  orange: {
+    bar: "from-orange-500 to-amber-500",
+    hover: "hover:border-orange-400 hover:shadow-orange-500/15 dark:hover:border-orange-500",
+    iconBox: "bg-orange-100 text-orange-600 ring-orange-200/60 dark:bg-orange-900/40 dark:text-orange-300 dark:ring-orange-500/20",
+    link: "text-orange-700 dark:text-orange-300",
+  },
+  cyan: {
+    bar: "from-cyan-500 to-teal-500",
+    hover: "hover:border-cyan-400 hover:shadow-cyan-500/15 dark:hover:border-cyan-500",
+    iconBox: "bg-cyan-100 text-cyan-600 ring-cyan-200/60 dark:bg-cyan-900/40 dark:text-cyan-300 dark:ring-cyan-500/20",
+    link: "text-cyan-700 dark:text-cyan-300",
+  },
+  lime: {
+    bar: "from-lime-500 to-green-500",
+    hover: "hover:border-lime-400 hover:shadow-lime-500/15 dark:hover:border-lime-500",
+    iconBox: "bg-lime-100 text-lime-700 ring-lime-200/60 dark:bg-lime-900/40 dark:text-lime-300 dark:ring-lime-500/20",
+    link: "text-lime-700 dark:text-lime-300",
+  },
 };
 
 const homeCards = {
   netops: {
-    title: "obk NetOps",
     icon: '<rect x="4" y="4" width="16" height="5" rx="1.2"/><rect x="4" y="14" width="16" height="5" rx="1.2"/><circle cx="7.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="7.5" cy="16.5" r="0.9" fill="currentColor" stroke="none"/>',
   },
   topology: {
-    title: "obk Topology",
     icon: '<circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2V13m0 0L6.5 17m5.5-4l5.5 4"/>',
   },
   sla: {
-    title: "SLA Tracker",
     icon: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   },
   invoice: {
-    title: "IT Quote & Invoice Generator",
     icon: '<path d="M7 3h10a1 1 0 011 1v16l-2.5-1.5L13 20l-1.5-1.5L10 20l-2.5-1.5L5 20V4a1 1 0 012-1z"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/>',
+  },
+  vault: {
+    icon: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 118 0v3m-4 4v3"/>',
+  },
+  poe: {
+    icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h2v2H7zm0 4h2v2H7zm4-4h2v2h-2zm0 4h2v2h-2zm4-4h2m-2 4h2m-2 2h2"/>',
+  },
+  ups: {
+    icon: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6m-3 3-2 4h3l-1 3"/>',
   },
 };
 

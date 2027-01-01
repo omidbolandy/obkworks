@@ -16,6 +16,10 @@ const messages = {
     // en language
     en: {
         appName: 'Works',
+        ecosystemHub: {
+            button: 'Explore obk Works Hub',
+            detail: '8 web apps · 6 portals',
+        },
         nav: {
             home: 'Home',
             articles: 'Articles',
@@ -569,6 +573,9 @@ const messages = {
               sla: "SLA",
               netops: "NetOps",
               invoice: "Invoice",
+              vault: "Password Vault",
+              poe: "PoE Calculator",
+              ups: "UPS Calculator",
             }
         },
         // bmiCalculator page en language
@@ -683,7 +690,7 @@ const messages = {
             },
             toolsTeaser: {
                 title: "My Online Tools",
-                description: "A set of standalone web tools for network topology design, SLA tracking, infrastructure management, and invoicing.",
+                description: "Standalone tools for network credentials, PoE planning, UPS runtime estimates, topology design, SLA tracking, infrastructure management, and invoicing.",
                 cta: "View all tools"
             },
         },
@@ -2223,6 +2230,10 @@ const messages = {
     // fa language
     fa: {
         appName: 'نمونه‌کارها',
+        ecosystemHub: {
+            button: 'ورود به هاب obk Works',
+            detail: '۸ وب‌اپ · ۶ پورتال',
+        },
         nav: {
             home: 'خانه',
             articles: 'مقالات',
@@ -2776,8 +2787,11 @@ const messages = {
             tools: {
               topology: "توپولوژی",
               sla: "SLA",
-              netops: "نت‌اپس",
+              netops: "NetOps",
               invoice: "فاکتور",
+              vault: "مدیریت رمزها",
+              poe: "محاسبه‌گر PoE",
+              ups: "محاسبه‌گر UPS",
             }
         },
         // bmiCalculator page fa language
@@ -2895,7 +2909,7 @@ const messages = {
             },
             toolsTeaser: {
                 title: "ابزارهای آنلاین من",
-                description: "مجموعه‌ای از ابزارهای آنلاین مستقل برای طراحی توپولوژی شبکه، ردیابی SLA، مدیریت زیرساخت و صدور فاکتور.",
+                description: "مجموعه‌ای از ابزارهای مستقل برای مدیریت رمزهای شبکه، برنامه‌ریزی PoE، برآورد زمان پشتیبانی UPS، طراحی توپولوژی، ردیابی SLA، مدیریت زیرساخت و صدور فاکتور.",
                 cta: "مشاهده همه ابزارها"
             },
         },

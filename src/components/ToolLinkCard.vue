@@ -34,6 +34,18 @@
           <circle cx="12" cy="12" r="8.5" />
           <path d="M12 7.5V12l3 2" />
         </svg>
+        <svg v-else-if="icon === 'vault'" class="h-7 w-7" :class="colors.iconText" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="10" width="16" height="11" rx="2" />
+          <path d="M8 10V7a4 4 0 118 0v3m-4 4v3" />
+        </svg>
+        <svg v-else-if="icon === 'poe'" class="h-7 w-7" :class="colors.iconText" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="M7 9h2v2H7zm0 4h2v2H7zm4-4h2v2h-2zm0 4h2v2h-2zm4-4h2m-2 4h2m-2 2h2" />
+        </svg>
+        <svg v-else-if="icon === 'ups'" class="h-7 w-7" :class="colors.iconText" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="3" width="14" height="18" rx="2" />
+          <path d="M9 7h6m-3 3-2 4h3l-1 3" />
+        </svg>
         <!-- Invoice icon -->
         <svg v-else class="h-7 w-7" :class="colors.iconText" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M7 3h10a1 1 0 011 1v16l-2.5-1.5L13 20l-1.5-1.5L10 20l-2.5-1.5L5 20V4a1 1 0 012-1z" />
@@ -141,6 +153,54 @@ const palette = {
     badge: "bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300",
     dot: "bg-amber-500",
     link: "text-amber-700 dark:text-amber-300",
+  },
+  rose: {
+    bar: "from-rose-500 to-pink-500",
+    iconBg: "from-rose-100 to-pink-100 dark:from-rose-900/40 dark:to-pink-900/30",
+    iconRing: "ring-rose-200/60 dark:ring-rose-500/20",
+    iconText: "text-rose-600 dark:text-rose-300",
+    hoverBorder: "hover:border-rose-400 dark:hover:border-rose-500",
+    hoverShadow: "hover:shadow-xl hover:shadow-rose-500/15 dark:hover:shadow-rose-900/30",
+    glow: "bg-rose-400/30",
+    badge: "bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300",
+    dot: "bg-rose-500",
+    link: "text-rose-700 dark:text-rose-300",
+  },
+  orange: {
+    bar: "from-orange-500 to-amber-500",
+    iconBg: "from-orange-100 to-amber-100 dark:from-orange-900/40 dark:to-amber-900/30",
+    iconRing: "ring-orange-200/60 dark:ring-orange-500/20",
+    iconText: "text-orange-600 dark:text-orange-300",
+    hoverBorder: "hover:border-orange-400 dark:hover:border-orange-500",
+    hoverShadow: "hover:shadow-xl hover:shadow-orange-500/15 dark:hover:shadow-orange-900/30",
+    glow: "bg-orange-400/30",
+    badge: "bg-orange-50 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300",
+    dot: "bg-orange-500",
+    link: "text-orange-700 dark:text-orange-300",
+  },
+  cyan: {
+    bar: "from-cyan-500 to-teal-500",
+    iconBg: "from-cyan-100 to-teal-100 dark:from-cyan-900/40 dark:to-teal-900/30",
+    iconRing: "ring-cyan-200/60 dark:ring-cyan-500/20",
+    iconText: "text-cyan-600 dark:text-cyan-300",
+    hoverBorder: "hover:border-cyan-400 dark:hover:border-cyan-500",
+    hoverShadow: "hover:shadow-xl hover:shadow-cyan-500/15 dark:hover:shadow-cyan-900/30",
+    glow: "bg-cyan-400/30",
+    badge: "bg-cyan-50 text-cyan-700 dark:bg-cyan-900/30 dark:text-cyan-300",
+    dot: "bg-cyan-500",
+    link: "text-cyan-700 dark:text-cyan-300",
+  },
+  lime: {
+    bar: "from-lime-500 to-green-500",
+    iconBg: "from-lime-100 to-green-100 dark:from-lime-900/40 dark:to-green-900/30",
+    iconRing: "ring-lime-200/60 dark:ring-lime-500/20",
+    iconText: "text-lime-700 dark:text-lime-300",
+    hoverBorder: "hover:border-lime-400 dark:hover:border-lime-500",
+    hoverShadow: "hover:shadow-xl hover:shadow-lime-500/15 dark:hover:shadow-lime-900/30",
+    glow: "bg-lime-400/30",
+    badge: "bg-lime-50 text-lime-800 dark:bg-lime-900/30 dark:text-lime-300",
+    dot: "bg-lime-500",
+    link: "text-lime-700 dark:text-lime-300",
   },
 };
 

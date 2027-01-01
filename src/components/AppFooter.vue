@@ -1,10 +1,10 @@
 <template>
   <footer class="bg-gray-100 dark:bg-[#1a2030] rounded-2xl mx-4 relative">
     <div class="mx-auto w-full max-w-screen-xl p-4 py-6 lg:py-8 sm:mx-8">
-      <div class="md:flex md:justify-between mx-5 mb-8"
+      <div class="mx-0 mb-8 md:mx-5 md:flex md:justify-between"
         :class="$i18n.locale === 'fa' ? 'md:mr-0 lg:mr-0 xl:mr-5' : 'md:ml-0 lg:ml-0 xl:ml-5'">
 
-        <div class="mb-12 md:mb-0 md:max-w-xs shrink-0">
+        <div class="mx-auto mb-12 w-full shrink-0 md:mx-0 md:mb-0 md:w-auto md:max-w-xs">
           <!-- Logo -->
           <router-link
             to="/"
@@ -25,6 +25,33 @@
             :class="$i18n.locale === 'fa' ? 'md:ml-14 lg:ml-0' : 'md:mr-16 lg:mr-0'">
             {{ $t("footer.tagline") }}
           </p>
+          <div class="mx-auto mt-4 flex w-full justify-center sm:mx-0 sm:justify-start">
+            <a
+              href="https://hub.obkworks.tr"
+              target="_blank"
+              rel="noopener noreferrer"
+              :aria-label="$t('ecosystemHub.button')"
+              class="group relative inline-flex w-fit max-w-full items-center gap-2.5 overflow-hidden rounded-xl bg-teal-700 px-3 py-2.5 text-start text-xs font-semibold text-white shadow-md shadow-teal-950/15 transition-all duration-300 hover:-translate-y-0.5 hover:bg-teal-800 hover:shadow-lg hover:shadow-teal-950/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-100 active:translate-y-0 dark:bg-sky-900 dark:shadow-sky-950/40 dark:hover:bg-sky-800 dark:hover:shadow-sky-950/60 dark:focus-visible:ring-sky-400 dark:focus-visible:ring-offset-[#1a2030] motion-reduce:transition-none sm:text-sm">
+              <span class="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/20">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <circle cx="5" cy="5" r="1.5" />
+                <circle cx="19" cy="5" r="1.5" />
+                <circle cx="5" cy="19" r="1.5" />
+                <circle cx="19" cy="19" r="1.5" />
+                <path d="m9.9 9.9-3.8-3.8m7.9 3.8 3.8-3.8m-7.9 7.9-3.8 3.8m7.9-3.8 3.8 3.8" />
+              </svg>
+              </span>
+              <span class="relative min-w-0 flex-1">
+                <span class="block break-words">{{ $t('ecosystemHub.button') }}</span>
+                <span class="mt-0.5 hidden text-[11px] font-medium text-white/75 sm:block">{{ $t('ecosystemHub.detail') }}</span>
+              </span>
+              <svg class="relative hidden h-4 w-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 motion-reduce:transition-none sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 4h6v6m-11 3L20 4" />
+                <path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" />
+              </svg>
+            </a>
+          </div>
         </div>
 
       <hr class="my-6 border-gray-200 sm:mx-auto dark:border-gray-700 lg:my-4" />
@@ -87,6 +114,15 @@
             </li>
             <li class="mb-1.5 md:mb-2">
               <a href="https://invoice.obkworks.tr" target="_blank" rel="noopener noreferrer" class="hover:underline">{{ $t("footer.tools.invoice") }}</a>
+            </li>
+            <li class="mb-1.5 md:mb-2">
+              <a href="https://vault.obkworks.tr" target="_blank" rel="noopener noreferrer" class="hover:underline">{{ $t("footer.tools.vault") }}</a>
+            </li>
+            <li class="mb-1.5 md:mb-2">
+              <a href="https://poe.obkworks.tr" target="_blank" rel="noopener noreferrer" class="hover:underline">{{ $t("footer.tools.poe") }}</a>
+            </li>
+            <li class="mb-1.5 md:mb-2">
+              <a href="https://ups.obkworks.tr" target="_blank" rel="noopener noreferrer" class="hover:underline">{{ $t("footer.tools.ups") }}</a>
             </li>
           </ul>
         </div>
