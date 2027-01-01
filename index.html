@@ -59,7 +59,11 @@
             "https://topology.obkworks.tr",
             "https://sla.obkworks.tr",
             "https://netops.obkworks.tr",
-            "https://invoice.obkworks.tr"
+            "https://invoice.obkworks.tr",
+            "https://hub.obkworks.tr",
+            "https://vault.obkworks.tr",
+            "https://poe.obkworks.tr",
+            "https://ups.obkworks.tr"
         ],
         "knowsAbout": ["Cisco Networking", "Windows Server", "Vue.js", "IT Infrastructure"]
     }
@@ -143,6 +147,60 @@
                 ],
                 "author": { "@id": "https://www.obkworks.tr/#person" },
                 "isPartOf": { "@id": "https://www.obkworks.tr/#person" }
+            },
+            {
+                "@type": "WebApplication",
+                "@id": "https://vault.obkworks.tr/#app",
+                "name": "Network Device Password Vault",
+                "url": "https://vault.obkworks.tr",
+                "applicationCategory": "SecurityApplication",
+                "operatingSystem": "Web",
+                "description": [
+                    { "@language": "fa", "@value": "گاوصندوق محلی رمز عبور شبکه در مرورگر با رمزنگاری اختیاری AES-256-GCM" },
+                    { "@language": "en", "@value": "A local browser vault for network device credentials with optional AES-256-GCM encryption" }
+                ],
+                "author": { "@id": "https://www.obkworks.tr/#person" },
+                "isPartOf": { "@id": "https://www.obkworks.tr/#website" }
+            },
+            {
+                "@type": "WebApplication",
+                "@id": "https://poe.obkworks.tr/#app",
+                "name": "PoE Budget Calculator",
+                "url": "https://poe.obkworks.tr",
+                "applicationCategory": "NetworkingApplication",
+                "operatingSystem": "Web",
+                "description": [
+                    { "@language": "fa", "@value": "محاسبه بودجه توان PoE با استانداردهای IEEE و درنظرگرفتن افت کابل" },
+                    { "@language": "en", "@value": "Calculate IEEE PoE power budgets while accounting for cable losses" }
+                ],
+                "author": { "@id": "https://www.obkworks.tr/#person" },
+                "isPartOf": { "@id": "https://www.obkworks.tr/#website" }
+            },
+            {
+                "@type": "WebApplication",
+                "@id": "https://ups.obkworks.tr/#app",
+                "name": "UPS Runtime Calculator",
+                "url": "https://ups.obkworks.tr",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Web",
+                "description": [
+                    { "@language": "fa", "@value": "برآورد زمان پشتیبانی UPS، ظرفیت باتری و محدودیت توان بار" },
+                    { "@language": "en", "@value": "Estimate UPS runtime, battery capacity, and load power limits" }
+                ],
+                "author": { "@id": "https://www.obkworks.tr/#person" },
+                "isPartOf": { "@id": "https://www.obkworks.tr/#website" }
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://hub.obkworks.tr/#website",
+                "name": "obk Hub — obk Works",
+                "url": "https://hub.obkworks.tr",
+                "description": [
+                    { "@language": "fa", "@value": "درگاه مرکزی معرفی وب‌اپ‌های obk Works و پورتال‌های تخصصی WordPress" },
+                    { "@language": "en", "@value": "A central directory for obk Works web apps and specialist WordPress portals" }
+                ],
+                "publisher": { "@id": "https://www.obkworks.tr/#person" },
+                "isPartOf": { "@id": "https://www.obkworks.tr/#website" }
             }
         ]
     }
