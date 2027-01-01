@@ -58,6 +58,7 @@
             <li class="mb-1.5 md:mb-2">
               <button
                 @click="openModal"
+                :class="$i18n.locale === 'en' ? 'max-sm:mx-auto' : ''"
                 class="relative overflow-hidden group rounded-lg py-0.5 -ms-1 px-1 text-amber-600 dark:text-amber-400 font-semibold flex items-center gap-1.5 transition-colors">
                 <span class="absolute top-0 -left-[100%] w-full h-full rounded-lg bg-gradient-to-r from-transparent via-amber-200/60 dark:via-white/30 to-transparent transition-all duration-700 group-hover:left-[100%] pointer-events-none"></span>
 
